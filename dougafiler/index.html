@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DougaFiler - 動画ファイラー</title>
+  <meta name="description" content="DougaFiler（動画ファイラー）は、フォルダ内の動画をサムネイルで一覧表示し、すばやく探して整理できる Windows 向けのソフトウェアです。">
+  <link rel="canonical" href="https://geikasoft.github.io/dougafiler/">
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+
+  <!--
+    OGP / X（旧Twitter）カード ※仮の値
+    - og:image は絶対 URL で指定する必要があります（推奨 1200×630px、PNG/JPG）
+    - twitter:title / twitter:description / twitter:image は未指定でも og:* が使われます
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Geika Soft">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://geikasoft.github.io/dougafiler/">
+  <meta property="og:title" content="DougaFiler - 動画ファイラー">
+  <meta property="og:description" content="大量の動画を、サムネイルでひと目で。フォルダ内の動画をすばやく探して整理できる Windows 向けファイラーです。">
+  <meta property="og:image" content="https://geikasoft.github.io/dougafiler/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DougaFiler - 動画ファイラー">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- <meta name="twitter:site" content="@your_account"> -->
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    /* テーマを描画前に決定してちらつきを防ぐ（保存値 → OS 設定の順） */
+    (function () {
+      var d = document.documentElement, t;
+      d.classList.add("js");
+      try { t = localStorage.getItem("gs-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/img/logo.svg" alt="" width="28" height="28">
+        <span>Geika Soft</span>
+      </a>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <a class="brand-product" href="./">DougaFiler</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="ページ内メニュー">
+        <a href="#features">機能</a>
+        <a href="#requirements">動作環境</a>
+        <a href="#smartscreen">初回起動</a>
+        <a href="#changelog">更新履歴</a>
+        <a href="#license">ライセンス</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- TODO: 配布ファイルの URL に差し替え（このページ内 3 か所: data-download-link） -->
+        <a class="btn btn-primary btn-sm header-download" href="https://github.com/geikasoft/DougaFiler/releases/latest" data-download-link>ダウンロード</a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="テーマを切り替え" title="テーマを切り替え">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =========================================================
+         ヒーロー
+         ========================================================= -->
+    <section class="product-hero" id="download" aria-labelledby="product-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container">
+        <img class="product-icon" src="img/icon.svg" alt="" width="88" height="88">
+        <h1 class="product-title" id="product-title">
+          DougaFiler<span class="sr-only"> - </span>
+          <span class="product-title-sub">動画ファイラー</span>
+        </h1>
+        <p class="catch">大量の動画を、サムネイルでひと目で。</p>
+        <p class="product-lead">フォルダ内の動画をサムネイルで一覧表示する、Windows 向けのファイラーです。<br class="br-md">再生しなくても中身がわかるから、目的の動画をすばやく見つけて整理できます。</p>
+
+        <div class="download-area">
+          <!-- TODO: 配布ファイルの URL・バージョン・ファイル名・サイズを差し替え -->
+          <a class="btn btn-primary btn-download" href="https://github.com/geikasoft/DougaFiler/releases/latest" data-download-link>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span class="btn-download-label">
+              <span>無料ダウンロード</span>
+              <small>v1.0.0 ・ Windows 10 / 11（64bit）</small>
+            </span>
+          </a>
+          <p class="download-meta"><span>DougaFiler_v1.0.0_win-x64.zip（約 XX MB）</span><a href="#smartscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M12 9v4M12 16.5v.01"/></svg>初回起動時に警告が出る場合</a></p>
+        </div>
+
+        <!-- スクリーンショット枠
+             実際の画像に差し替える場合は、.app-window の <div> を丸ごと次のように置き換えてください:
+             <img class="screenshot-img" src="img/screenshot.png" alt="DougaFiler のメイン画面" width="2080" height="1300">
+        -->
+        <figure class="screenshot">
+          <div class="app-window" role="img" aria-label="DougaFiler の画面イメージ。左にフォルダ一覧、右に動画のサムネイルが並んでいる">
+            <div class="app-titlebar">
+              <img src="img/icon.svg" alt="" width="16" height="16">
+              <span>DougaFiler</span>
+              <span class="app-controls" aria-hidden="true">
+                <span><svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1"><path d="M0 5h10"/></svg></span>
+                <span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><rect x=".5" y=".5" width="9" height="9" rx="1"/></svg></span>
+                <span><svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1"><path d="M0 0l10 10M10 0 0 10"/></svg></span>
+              </span>
+            </div>
+            <div class="app-body">
+              <div class="app-sidebar" aria-hidden="true">
+                <span class="sk-folder"><span class="sk" style="width:70%"></span></span>
+                <span class="sk-folder is-active"><span class="sk" style="width:55%"></span></span>
+                <span class="sk-folder"><span class="sk" style="width:80%"></span></span>
+                <span class="sk-folder"><span class="sk" style="width:60%"></span></span>
+                <span class="sk-folder"><span class="sk" style="width:72%"></span></span>
+                <span class="sk-folder"><span class="sk" style="width:48%"></span></span>
+              </div>
+              <div class="app-main" aria-hidden="true">
+                <div class="app-toolbar">
+                  <span class="sk-box sk-box--search"></span>
+                  <span class="sk-box sk-box--chip"></span>
+                  <span class="sk-box sk-box--chip"></span>
+                </div>
+                <div class="app-grid">
+                  <div class="thumb"><div class="thumb-img" style="--h:210"><span class="thumb-time">12:34</span></div><span class="sk"></span><span class="sk"></span></div>
+                  <div class="thumb is-selected"><div class="thumb-img" style="--h:330"><span class="thumb-time">03:12</span></div><span class="sk"></span><span class="sk"></span></div>
+                  <div class="thumb"><div class="thumb-img" style="--h:160"><span class="thumb-time">45:08</span></div><span class="sk"></span><span class="sk"></span></div>
+                  <div class="thumb"><div class="thumb-img" style="--h:25"><span class="thumb-time">08:51</span></div><span class="sk"></span><span class="sk"></span></div>
+                  <div class="thumb"><div class="thumb-img" style="--h:260"><span class="thumb-time">1:02:47</span></div><span class="sk"></span><span class="sk"></span></div>
+                  <div class="thumb"><div class="thumb-img" style="--h:190"><span class="thumb-time">05:20</span></div><span class="sk"></span><span class="sk"></span></div>
+                  <div class="thumb"><div class="thumb-img" style="--h:45"><span class="thumb-time">22:16</span></div><span class="sk"></span><span class="sk"></span></div>
+                  <div class="thumb"><div class="thumb-img" style="--h:300"><span class="thumb-time">00:48</span></div><span class="sk"></span><span class="sk"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="app-statusbar" aria-hidden="true">
+              <span>128 個の動画</span>
+              <span>1 個を選択</span>
+            </div>
+          </div>
+          <figcaption>※ 画面はイメージです。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         主な機能 ※仮の内容
+         ========================================================= -->
+    <section class="section section--alt" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2 class="section-title" id="features-title">主な機能</h2>
+          <p class="section-lead">動画ファイルを「探す・確かめる・整理する」ための機能をひとつに。</p>
+        </div>
+
+        <ul class="feature-grid" role="list">
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+            </div>
+            <h3>サムネイル一覧表示</h3>
+            <p>フォルダ内の動画をサムネイルでグリッド表示。ファイル名だけではわからない中身を、ひと目で把握できます。</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>
+            </div>
+            <h3>シーンプレビュー</h3>
+            <p>カーソルを乗せるだけで、動画の複数シーンを順番にプレビュー。プレーヤーを開かずに内容を確認できます。</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.6"/></svg>
+            </div>
+            <h3>詳細な動画情報</h3>
+            <p>再生時間・解像度・フレームレート・コーデックなどを一覧で表示。必要な情報にすぐたどり着けます。</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>
+            </div>
+            <h3>並べ替え・絞り込み</h3>
+            <p>再生時間や解像度、更新日時で並べ替え。キーワード検索で、大量のファイルから目的の動画を素早く絞り込めます。</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+            </div>
+            <h3>ファイル操作・一括リネーム</h3>
+            <p>コピー・移動・削除といった基本操作に加え、連番や日付を使った一括リネームで整理をラクにします。</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+            </div>
+            <h3>軽快な動作</h3>
+            <p>サムネイルをキャッシュして、数千本の動画があるフォルダでもスムーズに表示。インストール不要ですぐ使えます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         動作環境 ※仮の値
+         ========================================================= -->
+    <section class="section" id="requirements" aria-labelledby="requirements-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Requirements</p>
+          <h2 class="section-title" id="requirements-title">動作環境</h2>
+        </div>
+
+        <dl class="spec-list">
+          <div class="spec-row">
+            <dt>対応 OS</dt>
+            <dd>Windows 10 / Windows 11<small>いずれも 64bit 版</small></dd>
+          </div>
+          <div class="spec-row">
+            <dt>CPU</dt>
+            <dd>x64（64bit）プロセッサ</dd>
+          </div>
+          <div class="spec-row">
+            <dt>メモリ</dt>
+            <dd>4GB 以上<small>8GB 以上を推奨</small></dd>
+          </div>
+          <div class="spec-row">
+            <dt>ストレージ</dt>
+            <dd>XX MB 以上の空き容量<small>別途、サムネイルのキャッシュ用に容量を使用します</small></dd>
+          </div>
+          <div class="spec-row">
+            <dt>インストール</dt>
+            <dd>不要（ZIP を展開して DougaFiler.exe を起動）</dd>
+          </div>
+        </dl>
+        <p class="spec-note">※ 32bit 版の Windows には対応していません。</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         初回起動時の SmartScreen 警告
+         ========================================================= -->
+    <section class="section section--alt" id="smartscreen" aria-labelledby="smartscreen-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">First Launch</p>
+          <h2 class="section-title" id="smartscreen-title">初回起動時の SmartScreen 警告について</h2>
+          <p class="section-lead">DougaFiler はコード署名を行っていないため、初回起動時に「Windows によって PC が保護されました」という警告が表示されることがあります。次の手順で起動できます。</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-body">
+              <h3>ZIP ファイルのブロックを解除してから展開する <span class="badge">おすすめ</span></h3>
+              <p>ダウンロードした ZIP ファイルを右クリックして <span class="ui">プロパティ</span> を開き、<span class="ui">全般</span> タブ下部の <span class="ui">許可する</span> にチェックを入れて <span class="ui">OK</span> を押します。その後、ZIP を展開してください。</p>
+              <p>展開前にこの操作をしておくと、通常は SmartScreen の警告が表示されなくなります。</p>
+              <div class="win-mock win-mock--props" aria-hidden="true">
+                <div class="wm-row">
+                  <span>セキュリティ:</span>
+                  <div>
+                    <p>このファイルは他のコンピューターから取得したものです。このコンピューターを保護するため、このファイルへのアクセスはブロックされる可能性があります。</p>
+                    <span class="wm-check wm-hl">許可する(K)</span>
+                  </div>
+                </div>
+                <div class="wm-actions wm-actions--props">
+                  <span class="wm-btn">OK</span>
+                  <span class="wm-btn">キャンセル</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-body">
+              <h3>警告が表示されたら「詳細情報」をクリック</h3>
+              <p>DougaFiler.exe を起動して「Windows によって PC が保護されました」と表示された場合は、メッセージ内の <span class="ui">詳細情報</span> をクリックします。</p>
+              <div class="win-mock win-mock--smartscreen" aria-hidden="true">
+                <p class="wm-title">Windows によって PC が保護されました</p>
+                <p>Microsoft Defender SmartScreen は認識されないアプリの起動を停止しました。このアプリを実行すると、PC に問題が起こる可能性があります。</p>
+                <span class="wm-link wm-hl">詳細情報</span>
+                <div class="wm-actions">
+                  <span class="wm-btn">実行しない</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-body">
+              <h3>「実行」をクリック</h3>
+              <p>アプリ名が「DougaFiler.exe」になっていることを確認して <span class="ui">実行</span> をクリックすると、DougaFiler が起動します。発行元は「不明な発行元」と表示されますが、署名がないためで問題ありません。通常、2 回目以降の起動では警告は表示されません。</p>
+              <div class="win-mock win-mock--smartscreen" aria-hidden="true">
+                <p class="wm-title">Windows によって PC が保護されました</p>
+                <p>Microsoft Defender SmartScreen は認識されないアプリの起動を停止しました。このアプリを実行すると、PC に問題が起こる可能性があります。</p>
+                <dl class="wm-dl">
+                  <dt>アプリ:</dt><dd>DougaFiler.exe</dd>
+                  <dt>発行元:</dt><dd>不明な発行元</dd>
+                </dl>
+                <div class="wm-actions">
+                  <span class="wm-btn wm-hl">実行</span>
+                  <span class="wm-btn">実行しない</span>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="notes">
+          <div class="callout callout--info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div>
+              <p class="callout-title">安全にお使いいただくために</p>
+              <p>DougaFiler は必ずこのページからダウンロードしてください。ファイルが改ざんされていないか確認したい場合は、PowerShell で次のコマンドを実行し、表示されたハッシュ値が下記と一致するかご確認ください（パスは保存先に合わせて変更してください）。</p>
+              <div class="code-block">
+                <pre><code id="hash-cmd">Get-FileHash "$env:USERPROFILE\Downloads\DougaFiler_v1.0.0_win-x64.zip" -Algorithm SHA256</code></pre>
+                <button class="copy-btn" type="button" data-copy-target="hash-cmd">コピー</button>
+              </div>
+              <!-- TODO: リリースごとに SHA-256 を更新 -->
+              <p class="hash">v1.0.0 の SHA-256: <code>（公開時に記載）</code></p>
+            </div>
+          </div>
+
+          <div class="callout callout--warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            <div>
+              <p class="callout-title">「実行」ボタンが表示されない場合</p>
+              <p>Windows 11 の「スマート アプリ コントロール」がオンになっていると、署名のないアプリはブロックされ、上記の手順では起動できません。設定は <span class="ui">Windows セキュリティ</span> → <span class="ui">アプリとブラウザー コントロール</span> で確認できます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         更新履歴
+         ========================================================= -->
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Changelog</p>
+          <h2 class="section-title" id="changelog-title">更新履歴</h2>
+        </div>
+
+        <ol class="changelog" role="list">
+          <!--
+            ▼ 新しいバージョンは、この先頭に追加してください（最新版の <li> に is-latest を付け、前の版からは外す）
+            <li class="release is-latest">
+              <div class="release-head">
+                <h3 class="release-version">v1.1.0</h3>
+                <time class="release-date" datetime="2027-01-15">2027年1月15日</time>
+                <span class="badge">最新</span>
+              </div>
+              <ul class="release-notes">
+                <li><span class="chg chg--new">新機能</span>〇〇に対応</li>
+                <li><span class="chg chg--imp">改善</span>〇〇の表示速度を改善</li>
+                <li><span class="chg chg--fix">修正</span>〇〇で落ちることがある問題を修正</li>
+              </ul>
+            </li>
+          -->
+          <li class="release is-latest">
+            <div class="release-head">
+              <h3 class="release-version">v1.0.0</h3>
+              <time class="release-date" datetime="2026-12">2026年12月</time>
+              <span class="badge">最新</span>
+            </div>
+            <ul class="release-notes">
+              <li><span class="chg chg--new">新規</span>初回公開</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ライセンス・第三者ソフトウェア表記
+         ========================================================= -->
+    <section class="section section--alt" id="license" aria-labelledby="license-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">License</p>
+          <h2 class="section-title" id="license-title">ライセンス・第三者ソフトウェア表記</h2>
+          <p class="section-lead">DougaFiler の利用条件と、本ソフトウェアで使用している第三者ソフトウェアのライセンス情報は、以下のページでご確認いただけます。</p>
+        </div>
+
+        <div class="link-cards">
+          <a class="link-card" href="license.html#terms">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+            </span>
+            <div>
+              <span class="link-card-title">
+                利用規約・ライセンス
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+              <p>DougaFiler をご利用いただくうえでの条件や免責事項です。</p>
+            </div>
+          </a>
+          <a class="link-card" href="license.html#third-party">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+            </span>
+            <div>
+              <span class="link-card-title">
+                第三者ソフトウェア表記
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+              <p>DougaFiler が使用しているオープンソースソフトウェアと、そのライセンスです。</p>
+            </div>
+          </a>
+        </div>
+        <p class="license-note">同じ内容を、配布 ZIP 内の <code>LICENSE.txt</code> / <code>THIRD_PARTY_NOTICES.txt</code> にも同梱しています。</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CTA
+         ========================================================= -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-box">
+          <img class="product-icon" src="img/icon.svg" alt="" width="64" height="64">
+          <h2 id="cta-title">DougaFiler を使ってみる</h2>
+          <p>Windows 10 / 11（64bit）で動作します。</p>
+          <a class="btn btn-primary btn-download" href="https://github.com/geikasoft/DougaFiler/releases/latest" data-download-link>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span class="btn-download-label">
+              <span>無料ダウンロード</span>
+              <small>v1.0.0 ・ ZIP（約 XX MB）</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../">
+          <img src="../assets/img/logo.svg" alt="" width="24" height="24">
+          <span>Geika Soft</span>
+        </a>
+        <p class="copyright"><small>&copy; 2026 Geika Soft</small></p>
+      </div>
+      <ul class="footer-links" role="list">
+        <li><a href="../#software">ソフトウェア一覧</a></li>
+        <li>
+          <!-- TODO: X（旧Twitter）アカウントの URL に差し替え -->
+          <a class="social-link" href="https://x.com/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X（旧Twitter）</span>
+            <span class="sr-only">（新しいタブで開きます）</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
