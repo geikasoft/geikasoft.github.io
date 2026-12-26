@@ -4,6 +4,7 @@
  * - モバイル用メニュー
  * - ヘッダーのスクロール状態
  * - コピーボタン
+ * - デモ動画（表示中だけ再生・一時停止ボタン）
  */
 (() => {
   "use strict";
@@ -137,5 +138,43 @@
         btn.classList.remove("is-copied");
       }, 2000);
     });
+  });
+
+  /* ---------- デモ動画 ---------- */
+  // 画面に入っている間だけ再生する。「視差効果を減らす」設定では自動再生しない
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll("[data-demo]").forEach((demo) => {
+    const video = demo.querySelector("video");
+    const toggle = demo.querySelector("[data-demo-toggle]");
+    if (!video || !toggle) return;
+
+    let wanted = !reduceMotion.matches;
+    let visible = false;
+
+    const sync = () => {
+      if (wanted && visible) video.play().catch(() => {});
+      else video.pause();
+    };
+    const label = () => {
+      toggle.textContent = video.paused ? "再生" : "一時停止";
+      toggle.classList.toggle("is-playing", !video.paused);
+    };
+
+    video.muted = true;
+    video.removeAttribute("controls");
+    toggle.hidden = false;
+    video.addEventListener("play", label);
+    video.addEventListener("pause", label);
+    toggle.addEventListener("click", () => {
+      wanted = video.paused;
+      visible = true;
+      sync();
+    });
+
+    new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+      sync();
+    }, { threshold: 0.35 }).observe(demo);
   });
 })();

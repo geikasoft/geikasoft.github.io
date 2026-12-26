@@ -14,18 +14,31 @@
 ├── .nojekyll                   … Jekyll 処理を無効化
 ├── assets/
 │   ├── css/style.css           … 共通スタイル（ライト/ダーク両対応）
-│   ├── js/main.js              … テーマ切替・モバイルメニュー・コピーボタン
+│   ├── js/main.js              … テーマ切替・モバイルメニュー・コピーボタン・デモ動画の再生
 │   └── img/
 │       ├── logo.svg            … ブランドロゴ
 │       ├── favicon.svg
 │       ├── apple-touch-icon.png
 │       └── ogp.png             … トップページ用 OGP 画像（1200×630）
-└── dougafiler/
-    ├── index.html              … DougaFiler 紹介ページ
-    ├── license.html            … ライセンス・第三者ソフトウェア表記
+├── dougafiler/
+│   ├── index.html              … DougaFiler 紹介ページ
+│   ├── license.html            … ライセンス・第三者ソフトウェア表記
+│   └── img/
+│       ├── icon.png            … DougaFiler アイコン（256px。アプリの Assets/DougaFiler.png と同じもの）
+│       ├── icon-48.png         … ファビコン用（48px）
+│       ├── screen-*.webp       … 実際の画面のスクリーンショット
+│       ├── demo-*.mp4 / .webp  … 実際の画面の録画と、再生前に表示する静止画
+│       ├── card.webp           … トップページのカード用画像
+│       └── ogp.png             … DougaFiler 用 OGP 画像（1200×630）
+└── desknexus/
+    ├── index.html              … DeskNexus 紹介ページ（<html class="df dn">。配色だけ DougaFiler と別）
+    ├── license.html            … 利用条件・第三者ソフトウェア表記
     └── img/
-        ├── icon.svg            … DougaFiler アイコン
-        └── ogp.png             … DougaFiler 用 OGP 画像（1200×630）
+        ├── icon.png / icon-48.png … DeskNexus アイコン（アプリの Assets/DeskNexus.ico から書き出したもの）
+        ├── screen-*.webp       … アプリの画面（サンプルの内容を表示）
+        ├── demo-*.mp4 / .webp  … アプリの「使い方」画面の説明アニメーションと、再生前に表示する静止画
+        ├── card.webp           … トップページのカード用画像
+        └── ogp.png             … DeskNexus 用 OGP 画像（1200×630）
 ```
 
 ## ローカルで確認
@@ -46,15 +59,28 @@ HTML 内の `TODO` コメントが目印です。
 | 対象 | 場所 |
 | --- | --- |
 | X（旧Twitter）のアカウント URL | 全ページのフッター `https://x.com/` |
-| ダウンロード URL | `dougafiler/index.html` の `data-download-link`（3 か所） |
-| バージョン・ファイル名・サイズ（`XX MB`） | `dougafiler/index.html` のヒーロー・CTA・動作環境 |
-| 主な機能・動作環境の内容 | `dougafiler/index.html` |
-| SHA-256 ハッシュ値 | `dougafiler/index.html` の SmartScreen セクション |
-| 更新履歴の日付 | `dougafiler/index.html` の更新履歴 |
-| スクリーンショット | `dougafiler/index.html` の `.screenshot`（差し替え方法はコメント参照） |
-| 利用規約・第三者ソフトウェア表記 | `dougafiler/license.html`（「準備中」の注意書きも削除） |
-| OGP 画像 | `assets/img/ogp.png` / `dougafiler/img/ogp.png` |
+| ダウンロード URL（インストーラー版・ポータブル版） | `dougafiler/index.html` の `data-download-link`（4 か所）。GitHub のリリースに `DougaFiler-1.0.0-Setup.exe` と `DougaFiler-1.0.0-Portable.zip` を置けば、そのまま使える |
+| SHA-256 ハッシュ値（2 ファイル分） | `dougafiler/index.html` の SmartScreen セクション |
+| DeskNexus のダウンロード URL | `desknexus/index.html` の `data-download-link`（4 か所）。`geikasoft/DeskNexus` のリリースに `DeskNexus-1.0.0-setup.exe` と `DeskNexus-1.0.0-portable.zip` を置けば、そのまま使える |
+| DeskNexus の利用条件 | `desknexus/license.html` の「利用条件」 |
+| 更新履歴の日付 | `dougafiler/index.html` と `desknexus/index.html` の更新履歴 |
+| トップページの OGP 画像 | `assets/img/ogp.png` |
 | `twitter:site` | 各ページの `<head>`（コメントアウト中） |
+
+## DougaFiler を更新したとき
+
+- `dougafiler/index.html` のバージョン・ダウンロード URL のファイル名・サイズ・SHA-256・更新履歴と、`index.html` のカードのバージョンを書き換える
+- `dougafiler/license.html` は、アプリの `LICENSE.txt` と `THIRD-PARTY-NOTICES.txt` の内容に合わせる
+- 画面が変わったら `dougafiler/img/` のスクリーンショットと録画を撮り直す
+
+## DeskNexus を更新したとき
+
+- `desknexus/index.html` のバージョン・ダウンロード URL のファイル名・サイズ・SHA-256・更新履歴と、`index.html` のカードのバージョンを書き換える（ビルドし直すと SHA-256 も変わる）
+- 使っているライブラリが変わったら `desknexus/license.html` の第三者ソフトウェア表記を合わせる
+
+## 画面に写っている映像
+
+Blender Foundation の作品（CC BY 3.0）です。DeskNexus の画面にも DougaFiler のウィンドウとして写っています。使い続ける間は、`dougafiler/license.html` と `desknexus/license.html` の映像クレジットを消さないでください。
 
 ## ソフトを追加するとき
 

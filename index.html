@@ -45,7 +45,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./">
+      <a class="brand" href="index.html">
         <img src="assets/img/logo.svg" alt="" width="28" height="28">
         <span>Geika Soft</span>
       </a>
@@ -76,13 +76,6 @@
         <img class="hero-logo" src="assets/img/logo.svg" alt="" width="72" height="72">
         <h1 class="hero-title" id="hero-title">Geika <span class="text-gradient">Soft</span></h1>
         <p class="hero-lead">毎日のパソコン作業を、もう少し快適に。<br class="br-md">個人で開発している Windows 向けのツールを公開しています。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#software">
-            ソフトウェア一覧
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-          </a>
-          <a class="btn btn-secondary btn-lg" href="dougafiler/">DougaFiler を見る</a>
-        </div>
       </div>
     </section>
 
@@ -98,19 +91,20 @@
         <ul class="software-grid" role="list">
           <!--
             ▼ ソフトを追加するときは、この <li>…</li> をまるごとコピーして
-              アイコン・名前・説明・タグ・バージョン・リンク先を書き換えてください。
+              画面写真・アイコン・名前・説明・タグ・バージョン・リンク先を書き換えてください。
           -->
           <li>
             <article class="software-card">
+              <img class="card-shot" src="dougafiler/img/card.webp" alt="" width="690" height="388" loading="lazy">
               <div class="card-head">
-                <img class="card-icon" src="dougafiler/img/icon.svg" alt="" width="56" height="56">
+                <img class="card-icon" src="dougafiler/img/icon.png" alt="" width="56" height="56">
                 <div>
-                  <h3 class="card-title"><a class="card-link" href="dougafiler/">DougaFiler</a></h3>
+                  <h3 class="card-title"><a class="card-link" href="dougafiler/index.html">DougaFiler</a></h3>
                   <p class="card-subtitle">動画ファイラー</p>
                 </div>
                 <span class="badge">NEW</span>
               </div>
-              <p class="card-desc">フォルダ内の動画をサムネイルで一覧表示。大量の動画ファイルも、再生せずに中身を確かめながらすばやく探して整理できます。</p>
+              <p class="card-desc">フォルダ内の動画や画像をサムネイルで一覧表示。マウスを乗せるだけで中身を確かめながら、すばやく探して整理できます。</p>
               <ul class="tag-list" aria-label="特徴">
                 <li class="tag">Windows 64bit</li>
                 <li class="tag">無料</li>
@@ -127,15 +121,31 @@
           </li>
           <!-- ▲ ここまで -->
 
-          <!-- 準備中の枠（ソフトが増えたら削除してOK） -->
           <li>
-            <div class="software-card software-card--soon">
-              <div class="soon-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <article class="software-card">
+              <img class="card-shot" src="desknexus/img/card.webp" alt="" width="690" height="388" loading="lazy">
+              <div class="card-head">
+                <img class="card-icon" src="desknexus/img/icon.png" alt="" width="56" height="56">
+                <div>
+                  <h3 class="card-title"><a class="card-link" href="desknexus/index.html">DeskNexus</a></h3>
+                  <p class="card-subtitle">デスクトップ操作ツール</p>
+                </div>
+                <span class="badge">NEW</span>
               </div>
-              <p class="soon-title">Coming soon</p>
-              <p class="soon-text">次のツールを準備中です。</p>
-            </div>
+              <p class="card-desc">仮想デスクトップの切り替え、スクリーンショット、ランチャー、音量調整。よく使う操作を、マウスだけで呼び出せます。</p>
+              <ul class="tag-list" aria-label="特徴">
+                <li class="tag">Windows 11 64bit</li>
+                <li class="tag">仮想デスクトップ</li>
+                <li class="tag">ランチャー</li>
+              </ul>
+              <div class="card-foot">
+                <span class="card-version">v1.0.0</span>
+                <span class="card-more" aria-hidden="true">
+                  詳しく見る
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </article>
           </li>
         </ul>
       </div>
@@ -159,7 +169,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="./">
+        <a class="brand" href="index.html">
           <img src="assets/img/logo.svg" alt="" width="24" height="24">
           <span>Geika Soft</span>
         </a>
@@ -167,6 +177,7 @@
       </div>
       <ul class="footer-links" role="list">
         <li><a href="#software">ソフトウェア</a></li>
+        <li><a href="dougafiler/license.html#media-credits">画面写真の映像クレジット</a></li>
         <li>
           <!-- TODO: X（旧Twitter）アカウントの URL に差し替え -->
           <a class="social-link" href="https://x.com/" target="_blank" rel="noopener">
